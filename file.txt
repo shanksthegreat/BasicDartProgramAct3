@@ -1,0 +1,45 @@
+import 'dart:io';
+
+void main() {
+  print("Simple Calculator");
+
+  stdout.write("Input first value: ");
+  double? valueA = double.tryParse(stdin.readLineSync()!);
+
+  stdout.write("Select operation (+, -, *, /): ");
+  String? mathOp = stdin.readLineSync();
+
+  stdout.write("Input second value: ");
+  double? valueB = double.tryParse(stdin.readLineSync()!);
+
+  if (valueA == null || valueB == null || mathOp == null) {
+    print("Invalid entry.");
+    return;
+  }
+
+  double calcResult;
+
+  switch (mathOp) {
+    case '+':
+      calcResult = valueA + valueB;
+      break;
+    case '-':
+      calcResult = valueA - valueB;
+      break;
+    case '*':
+      calcResult = valueA * valueB;
+      break;
+    case '/':
+      if (valueB == 0) {
+        print("Error: Division by zero.");
+        return;
+      }
+      calcResult = valueA / valueB;
+      break;
+    default:
+      print("Unknown operation.");
+      return;
+  }
+
+  print("Answer: $calcResult");
+}
